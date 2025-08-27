@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock-up Profil Instagram – Demo</title>
+  <style>
+    :root{
+      --bg:#fafafa; 
+      --card:#fff; 
+      --text:#111; 
+      --muted:#737373; 
+      --line:#dbdbdb; 
+      --primary:#0095f6; 
+      --accent:#efefef;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    img,video{display:block;max-width:100%;height:auto}
+    button{cursor:pointer}
+
+    .container{max-width:975px;margin:0 auto;padding:24px}
+
+    .profile{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center}
+    .avatar{
+      width:170px;height:170px;border-radius:50%;
+      background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);
+      padding:4px;display:grid;place-items:center
+    }
+    .avatar-inner{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
+    .avatar-img{width:100%;height:100%;border-radius:50%;
+      background-size:cover;background-position:center;
+      background-image:url('poza profil.jpg');}
+
+    .head-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .username{font-size:28px;font-weight:600}
+    .btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+    .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+    .dots{font-size:22px;line-height:1;padding:0 6px}
+
+    .stats{display:flex;gap:24px;margin:12px 0}
+    .stats b{font-weight:600}
+
+    .name{font-weight:600}
+    .bio{color:var(--text)}
+    .link a{color:#00376b}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+    .post{aspect-ratio:1/1;position:relative;background:#ddd;overflow:hidden}
+    .post .overlay{position:absolute;inset:0;background:rgba(0,0,0,.0);display:flex;align-items:center;justify-content:center;gap:16px;color:#fff;font-weight:600;opacity:0;transition:.2s}
+    .post:hover .overlay{background:rgba(0,0,0,.35);opacity:1}
+    .post img,.post video{width:100%;height:100%;object-fit:cover}
+    .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 6px;border-radius:6px}
+
+    @media (max-width:768px){
+      .profile{grid-template-columns:1fr;gap:16px}
+      .avatar{margin:0 auto}
+      .stats{justify-content:space-around}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="profile">
+      <div class="avatar">
+        <div class="avatar-inner">
+          <div class="avatar-img" aria-label="Avatar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="head-row">
+          <div class="username">bretcu.afumaturi</div>
+          <button class="btn primary">Urmărește</button>
+          <button class="btn">Mesaj</button>
+          <button class="btn" aria-label="Mai multe"><span class="dots">⋯</span></button>
+        </div>
+        <div class="stats">
+          <div><b>6</b> postări</div>
+          <div><b>2.480</b> urmăritori</div>
+          <div><b>321</b> urmăriți</div>
+        </div>
+        <div class="name">Cârnați & Afumături din Brețcu</div>
+        <div class="bio">Gust autentic din Covasna. Afumare lentă la lemn de fag. Fără aditivi. 🥩🔥
+          <div class="link"><a href="#">exemplu-site.ro</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Postări: 2 video + 4 poze -->
+    <section class="grid" id="grid-posts" role="region" aria-label="Postări">
+      <!-- Video 1 -->
+      <article class="post" data-video="Making of .mp4">
+        <span class="badge">🎥</span>
+        <div class="overlay">▶ 2.4k viz.</div>
+        <video muted autoplay loop playsinline>
+          <source src="Making of .mp4" type="video/mp4">
+          Browserul tău nu suportă video.
+        </video>
+      </article>
+      <!-- Video 2 -->
+      <article class="post" data-video="Clip publicitar.mp4">
+        <span class="badge">🎥</span>
+        <div class="overlay">▶ 1.8k viz.</div>
+        <video muted autoplay loop playsinline>
+          <source src="Clip publicitar.mp4" type="video/mp4">
+          Browserul tău nu suportă video.
+        </video>
+      </article>
+      <!-- Poze -->
+      <article class="post" data-img="Carne afumata.jpg">
+        <span class="badge">📷</span>
+        <div class="overlay">❤ 230 &nbsp; 💬 18</div>
+        <img alt="Carne afumată" src="Carne afumata.jpg"/>
+      </article>
+      <article class="post" data-img="carnati.jpg">
+        <span class="badge">📷</span>
+        <div class="overlay">❤ 340 &nbsp; 💬 27</div>
+        <img alt="Cârnați" src="carnati.jpg"/>
+      </article>
+      <article class="post" data-img="poza 2.jpg">
+        <span class="badge">📷</span>
+        <div class="overlay">❤ 410 &nbsp; 💬 33</div>
+        <img alt="Produs tradițional" src="poza 2.jpg"/>
+      </article>
+      <article class="post" data-img="poza 1.jpg">
+        <span class="badge">📷</span>
+        <div class="overlay">❤ 500 &nbsp; 💬 41</div>
+        <img alt="Produs tradițional" src="poza 1.jpg"/>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
